@@ -2,8 +2,9 @@ import { motion } from 'framer-motion'
 import { Bug, Languages, MessageSquare, Users } from 'lucide-react'
 import { languages } from '@/data/resume'
 import { skillGroups } from '@/data/skills'
-import HoverLetters from '@/components/HoverLetters'
 import SectionHeading from '@/components/SectionHeading'
+import Tilt from '@/components/Tilt'
+import { rise3D } from '@/lib/motion3d'
 
 const glyphs = {
   bug: Bug,
@@ -32,10 +33,12 @@ function SkillIcon({ skill }) {
 
 export default function Skills() {
   return (
-    <section id="skills" className="section-space bg-surface/30">
+    <section id="skills" className="section-space">
       <div className="container-shell">
         <SectionHeading
+          number="06"
           label="Capabilities"
+          highlight="build with."
           title="Tools I build with."
           description="Frontend, backend, databases, CMS, development tools, and deployment platforms used across hands-on projects."
         />
@@ -44,38 +47,35 @@ export default function Skills() {
           {skillGroups.map((group, groupIndex) => (
             <motion.article
               key={group.title}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: groupIndex * 0.08 }}
-              viewport={{ once: true, amount: 0.2 }}
-              className="panel p-6 sm:p-8"
+              {...rise3D(groupIndex * 0.08, 0.2)}
             >
-              <div className="mb-7">
-                <h3 className="font-display text-xl font-semibold text-heading">
-                  <HoverLetters text={group.title} />
+              <Tilt max={5} className="panel h-full p-5 sm:p-6">
+              <div className="mb-4">
+                <h3 className="font-display text-lg font-semibold text-heading">
+                  {group.title}
                 </h3>
               </div>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="flex flex-wrap gap-2">
                 {group.skills.map((skill) => (
                   <div
                     key={skill.name}
                     title={skill.note || skill.name}
-                    className="group/skill flex items-center gap-3 rounded-xl border border-white/10 bg-background/50 p-3 text-sm text-muted transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:bg-accent/5 hover:text-heading hover:shadow-glow"
+                    className="group/skill flex items-center gap-2 rounded-xl border border-white/10 bg-background/50 px-3 py-2 text-[13px] text-muted transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:bg-accent/5 hover:text-heading hover:shadow-glow"
                   >
                     <SkillIcon skill={skill} />
                     <span>{skill.name}</span>
                   </div>
                 ))}
               </div>
+              </Tilt>
             </motion.article>
           ))}
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          className="panel mt-4 flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8"
+        <motion.div {...rise3D(0, 0.3)} className="mt-4">
+        <Tilt
+          max={3}
+          className="panel flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-5"
         >
           <div className="flex items-center gap-3">
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent">
@@ -83,7 +83,7 @@ export default function Skills() {
             </span>
             <div>
               <h3 className="font-display text-lg font-semibold text-heading">
-                <HoverLetters text="Spoken languages" />
+                Spoken languages
               </h3>
               <p className="mt-0.5 text-sm text-muted">Communication across projects and teams.</p>
             </div>
@@ -92,13 +92,14 @@ export default function Skills() {
             {languages.map((language) => (
               <div
                 key={language.name}
-                className="flex items-center gap-3 rounded-xl border border-white/10 bg-background/50 px-4 py-2.5 text-sm"
+                className="flex items-center gap-3 rounded-xl border border-white/10 bg-background/50 px-3.5 py-2 text-sm"
               >
                 <span className="text-heading">{language.name}</span>
                 <span className="font-mono text-[10px] text-accent">{language.level}</span>
               </div>
             ))}
           </div>
+        </Tilt>
         </motion.div>
       </div>
     </section>

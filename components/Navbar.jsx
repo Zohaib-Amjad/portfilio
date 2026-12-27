@@ -4,18 +4,18 @@ import {
   CornerDownLeft,
   BriefcaseBusiness,
   CalendarDays,
+  Download,
   FileText,
   FolderKanban,
   GraduationCap,
   Mail,
   Menu,
-  Moon,
   Search,
   Sparkles,
-  Sun,
   UserRound,
   X,
 } from 'lucide-react'
+import { profile } from '@/data/profile'
 import { projects } from '@/data/projects'
 import { skillGroups } from '@/data/skills'
 import logo from '@/assets/logo-nav.png'
@@ -67,7 +67,7 @@ export default function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [scrolled, setScrolled] = useState(false)
-  const [isLight, setIsLight] = useState(false)
+  const [activeHref, setActiveHref] = useState('')
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, {
     stiffness: 180,
@@ -75,8 +75,30 @@ export default function Navbar() {
     restDelta: 0.001,
   })
 
+  // Highlight the nav link for the section currently crossing the middle of the screen.
   useEffect(() => {
-    setIsLight(document.documentElement.classList.contains('light'))
+    const sections = links
+      .map((link) => document.querySelector(link.href))
+      .filter(Boolean)
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveHref(`#${entry.target.id}`)
+        })
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    )
+    sections.forEach((section) => observer.observe(section))
+
+    const clearAtTop = () => {
+      if (window.scrollY < window.innerHeight * 0.4) setActiveHref('')
+    }
+    clearAtTop()
+    window.addEventListener('scroll', clearAtTop, { passive: true })
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', clearAtTop)
+    }
   }, [])
 
   useEffect(() => {
@@ -109,13 +131,6 @@ export default function Navbar() {
     }
   }, [searchOpen])
 
-  const toggleTheme = () => {
-    const nextIsLight = !isLight
-    setIsLight(nextIsLight)
-    document.documentElement.classList.toggle('light', nextIsLight)
-    window.localStorage.setItem('portfolio-theme', nextIsLight ? 'light' : 'dark')
-  }
-
   return (
     <>
       <header
@@ -132,7 +147,12 @@ export default function Navbar() {
           {links.map((link) => {
             const Icon = link.icon
             return (
-              <a key={link.href} href={link.href} className="nav-link">
+              <a
+                key={link.href}
+                href={link.href}
+                className={`nav-link ${activeHref === link.href ? 'nav-link-active' : ''}`}
+                aria-current={activeHref === link.href ? 'location' : undefined}
+              >
                 <span className="nav-cloak" aria-hidden="true" />
                 <Icon size={13} strokeWidth={1.8} className="relative z-[1] opacity-80" />
                 <span className="relative z-[1]">{link.label}</span>
@@ -143,7 +163,14 @@ export default function Navbar() {
 
         <div className="flex items-center gap-1 sm:gap-2">
           <SearchButton onClick={() => setSearchOpen(true)} />
-          <ThemeToggle isLight={isLight} onToggle={toggleTheme} />
+          <a
+            href={profile.resumeUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="nav-cta hidden xl:inline-flex"
+          >
+            <Download size={14} /> Resume
+          </a>
           <button
             type="button"
             className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 text-heading lg:hidden"
@@ -300,30 +327,5 @@ function CommandSearch({ open, query, onQueryChange, onClose }) {
         </motion.div>
       )}
     </AnimatePresence>
-  )
-}
-
-function ThemeToggle({ isLight, onToggle }) {
-  return (
-    <button
-      type="button"
-      className="icon-button h-10 w-10"
-      aria-label={`Switch to ${isLight ? 'dark' : 'light'} theme`}
-      title={`Switch to ${isLight ? 'dark' : 'light'} theme`}
-      onClick={onToggle}
-    >
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={isLight ? 'sun' : 'moon'}
-          className="grid place-items-center"
-          initial={{ opacity: 0, rotate: -45, scale: 0.7 }}
-          animate={{ opacity: 1, rotate: 0, scale: 1 }}
-          exit={{ opacity: 0, rotate: 45, scale: 0.7 }}
-          transition={{ duration: 0.18 }}
-        >
-          {isLight ? <Sun size={17} /> : <Moon size={17} />}
-        </motion.span>
-      </AnimatePresence>
-    </button>
   )
 }

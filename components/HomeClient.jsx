@@ -1,5 +1,6 @@
 'use client'
 
+import { MotionConfig } from 'framer-motion'
 import Navbar from '@/components/Navbar'
 import Hero from '@/components/Hero'
 import About from '@/components/About'
@@ -13,10 +14,13 @@ import Contact from '@/components/Contact'
 import Footer from '@/components/Footer'
 import Chatbot from '@/components/Chatbot'
 import BackToTop from '@/components/BackToTop'
+import Background3D from '@/components/Background3D'
 
 export default function HomeClient() {
   return (
-    <>
+    // reducedMotion="user": visitors who ask for less motion get fades instead of 3D movement.
+    <MotionConfig reducedMotion="user">
+      <Background3D />
       <div className="relative z-10">
         <Navbar />
         <main>
@@ -34,6 +38,6 @@ export default function HomeClient() {
       </div>
       <Chatbot />
       <BackToTop />
-    </>
+    </MotionConfig>
   )
 }

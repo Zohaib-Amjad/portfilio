@@ -1,4 +1,4 @@
-// Theme-aware mono tint: light-gray icons (visible on dark). Light mode darkens via CSS.
+// Mono tint: light-gray icons that read well on the dark theme.
 import vscodeLogo from '@/assets/logos/vscode.svg'
 import { assetUrl } from '@/lib/assetUrl'
 

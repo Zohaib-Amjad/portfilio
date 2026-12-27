@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import Tilt from '@/components/Tilt'
 
 const CMD_SPEED = 70
 const FIELD_SPEED = 45
@@ -8,7 +9,7 @@ const script = [
   { type: 'open', text: '{' },
   { type: 'field', key: 'name', val: '"Muhammad Zohaib"', tone: 'str' },
   { type: 'field', key: 'role', val: '"Full-Stack Developer"', tone: 'str' },
-  { type: 'field', key: 'stack', val: '"MERN + TypeScript"', tone: 'str' },
+  { type: 'field', key: 'focus', val: '"AI Engineer"', tone: 'str' },
   { type: 'field', key: 'location', val: '"Lahore, Pakistan"', tone: 'str' },
   { type: 'field', key: 'status', val: 'shipping: true', tone: 'bool' },
   { type: 'close', text: '}' },
@@ -16,7 +17,7 @@ const script = [
   { type: 'cmd', prompt: '~/portfolio', cmd: 'ls ./skills' },
   {
     type: 'tags',
-    items: ['React', 'Next.js', 'Node.js', 'Supabase', 'TypeScript', 'WordPress', 'MongoDB'],
+    items: ['Website Developer'],
   },
 ]
 
@@ -117,10 +118,11 @@ export default function HeroTerminal() {
       className="relative ml-auto hidden w-full max-w-lg lg:block lg:justify-self-end"
       aria-hidden="true"
     >
-      <div className="code-window overflow-hidden shadow-[0_28px_65px_rgba(0,0,0,0.28)]">
+      <Tilt preserve baseX={6} baseY={-12} max={7} perspective={1400} className="rounded-2xl">
+      <div className="code-window overflow-hidden">
         <div className="flex items-center gap-2 border-b border-white/10 px-5 py-4">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#4a5560]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#5d6b74]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-accent/20" />
+          <span className="h-2.5 w-2.5 rounded-full bg-accent/40" />
           <span className="h-2.5 w-2.5 rounded-full bg-accent/70" />
           <span className="ml-auto font-mono text-[11px] text-muted">zohaib@portfolio — zsh</span>
         </div>
@@ -216,9 +218,13 @@ export default function HeroTerminal() {
         </div>
       </div>
 
-      <div className="absolute -bottom-6 right-4 rounded-xl border border-accent/25 bg-panel px-5 py-3 font-mono text-xs text-accent shadow-2xl">
+      <div
+        className="absolute -bottom-6 right-4 z-20 rounded-xl border border-accent/25 bg-panel px-5 py-3 font-mono text-xs text-accent shadow-2xl"
+        style={{ transform: 'translateZ(70px)' }}
+      >
         storm_protocol: online
       </div>
+      </Tilt>
     </div>
   )
 }

@@ -1,10 +1,10 @@
 export const profile = {
   name: 'Muhammad Zohaib',
-  currentRole: 'Full-Stack Developer Intern',
+  currentRole: 'Full-Stack Developer',
   company: 'HOF-Global',
-  status: 'Currently interning at HOF-Global',
+  status: 'Currently working at HOF-Global',
   availability:
-    'Focused on my internship and open to conversations about future full-stack and software engineering opportunities.',
+    'Focused on my role at HOF-Global and open to conversations about future full-stack and software engineering opportunities.',
   summary:
     'Emerging full-stack web developer with a passion for modern web technologies and a drive to build things that matter. I take a hands-on approach—working on real projects, writing clean code, and turning complex problems into simple, elegant solutions.',
   email: 'zohaibamjad1003@gmail.com',

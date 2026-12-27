@@ -5,15 +5,15 @@ import { assetUrl } from '@/lib/assetUrl'
 
 export const experience = [
   {
-    role: 'Full-Stack Developer Intern',
+    role: 'Full-Stack Developer',
     company: 'HOF-Global',
     location: null,
-    duration: 'Present',
+    duration: 'Sep 2026 — Present',
     current: true,
     logo: assetUrl(hofglobalLogo),
     logoOnLight: true,
     highlights: [
-      'Developing practical full-stack experience while contributing to modern digital products.',
+      'Building and shipping full-stack features for modern digital products.',
     ],
   },
   {

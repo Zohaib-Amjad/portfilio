@@ -1,14 +1,16 @@
 import { motion } from 'framer-motion'
 import { GraduationCap } from 'lucide-react'
-import HoverLetters from '@/components/HoverLetters'
 import SectionHeading from '@/components/SectionHeading'
 import { education } from '@/data/resume'
+import { rise3D } from '@/lib/motion3d'
+import Tilt from '@/components/Tilt'
 
 export default function Education() {
   return (
-    <section id="education" className="section-space border-t border-white/5">
+    <section id="education" className="section-space">
       <div className="container-shell">
         <SectionHeading
+          number="04"
           label="Education"
           title="Learning foundations."
           description="Formal software engineering studies that support the projects and tools I ship day to day."
@@ -18,12 +20,9 @@ export default function Education() {
           {education.map((item, index) => (
             <motion.article
               key={item.qualification}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.06 }}
-              viewport={{ once: true, amount: 0.25 }}
-              className="panel p-6 sm:p-7"
+              {...rise3D(index * 0.08, 0.25)}
             >
+              <Tilt max={8} className="panel h-full p-6 sm:p-7">
               <div className="mb-4 flex items-center justify-between gap-3">
                 <span className="grid h-10 w-10 place-items-center rounded-xl bg-accent/10 text-accent">
                   <GraduationCap size={18} />
@@ -31,10 +30,11 @@ export default function Education() {
                 <span className="font-mono text-[10px] text-accent">{item.period}</span>
               </div>
               <h3 className="font-display text-lg font-semibold text-heading">
-                <HoverLetters text={item.qualification} />
+                {item.qualification}
               </h3>
               <p className="mt-2 text-sm text-body">{item.institution}</p>
               <p className="mt-3 font-mono text-[10px] text-muted">{item.subjects}</p>
+              </Tilt>
             </motion.article>
           ))}
         </div>

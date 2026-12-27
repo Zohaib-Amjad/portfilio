@@ -14,6 +14,7 @@ import {
 import SectionHeading from '@/components/SectionHeading'
 import SocialLinks from '@/components/SocialLinks'
 import { profile } from '@/data/profile'
+import { rise3D } from '@/lib/motion3d'
 
 const initialForm = { name: '', email: '', message: '' }
 const RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || ''
@@ -59,7 +60,7 @@ export default function Contact() {
         if (cancelled || !captchaRef.current || widgetIdRef.current !== null) return
         widgetIdRef.current = window.grecaptcha.render(captchaRef.current, {
           sitekey: RECAPTCHA_SITE_KEY,
-          theme: document.documentElement.classList.contains('light') ? 'light' : 'dark',
+          theme: 'dark',
         })
         setCaptchaReady(true)
       })
@@ -133,9 +134,10 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="section-space border-t border-white/5 bg-surface/30">
+    <section id="contact" className="section-space">
       <div className="container-shell">
         <SectionHeading
+          number="09"
           label="Contact"
           title="Let’s build something."
           description="Have a product idea, a full-stack engineering challenge, or a project that needs momentum? Tell me about it."
@@ -169,9 +171,7 @@ export default function Contact() {
           </motion.div>
 
           <motion.form
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            {...rise3D(0.05, 0.2)}
             onSubmit={submitForm}
             className="panel grid gap-6 p-6 sm:grid-cols-2 sm:p-9"
             noValidate

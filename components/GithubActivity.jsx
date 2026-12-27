@@ -1,19 +1,31 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import dynamic from 'next/dynamic'
 import { motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
-import { GitHubCalendar } from 'react-github-calendar'
 import 'react-github-calendar/tooltips.css'
 import SectionHeading from '@/components/SectionHeading'
 import { profile } from '@/data/profile'
+import { rise3D } from '@/lib/motion3d'
 
 const githubUsername =
   profile.githubUsername ||
   profile.github.replace(/https?:\/\/(www\.)?github\.com\//, '').replace(/\/$/, '')
 
+// Empty days are deep teal; busier days step up to the bright cyan glow.
 const calendarTheme = {
-  dark: ['#27272a', '#3f3f46', '#52525b', '#a1a1aa', '#e4e4e7'],
-  light: ['#e4e4e7', '#a1a1aa', '#71717a', '#52525b', '#27272a'],
+  dark: ['#06222c', '#0e4e5e', '#1e7e92', '#439eae', '#d5eef0'],
 }
+
+// The calendar fetches contributions in the browser, and its server-rendered
+// loading state doesn't match the client's, which causes a hydration error.
+// Render it on the client only, with a same-height placeholder to avoid layout shift.
+const GitHubCalendar = dynamic(
+  () => import('react-github-calendar').then((mod) => mod.GitHubCalendar),
+  {
+    ssr: false,
+    loading: () => <div className="h-[157px] w-full" aria-hidden="true" />,
+  },
+)
 
 const WEEKS = 53
 const LABEL_GUTTER = 32
@@ -21,17 +33,7 @@ const BLOCK_MARGIN = 3
 
 export default function GithubActivity() {
   const calendarRef = useRef(null)
-  const [scheme, setScheme] = useState('dark')
   const [blockSize, setBlockSize] = useState(12)
-
-  useEffect(() => {
-    const root = document.documentElement
-    const sync = () => setScheme(root.classList.contains('light') ? 'light' : 'dark')
-    sync()
-    const observer = new MutationObserver(sync)
-    observer.observe(root, { attributes: true, attributeFilter: ['class'] })
-    return () => observer.disconnect()
-  }, [])
 
   useEffect(() => {
     const node = calendarRef.current
@@ -62,21 +64,20 @@ export default function GithubActivity() {
     <section id="activity" className="section-space">
       <div className="container-shell">
         <SectionHeading
+          number="07"
           label="Activity"
           title="Days I Code."
           description="A live view of my GitHub contribution rhythm across the last year."
         />
 
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          {...rise3D(0, 0.2)}
           className="panel overflow-x-auto p-5 sm:p-8"
         >
           <div ref={calendarRef} className="github-calendar w-full text-muted">
             <GitHubCalendar
               username={githubUsername}
-              colorScheme={scheme}
+              colorScheme="dark"
               theme={calendarTheme}
               blockSize={blockSize}
               blockMargin={BLOCK_MARGIN}

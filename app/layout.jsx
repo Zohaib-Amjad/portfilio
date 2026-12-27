@@ -1,3 +1,4 @@
+import Script from 'next/script'
 import './globals.css'
 
 const GTM_ID = 'GTM-WFVG6F37'
@@ -26,7 +27,7 @@ export const metadata = {
 }
 
 export const viewport = {
-  themeColor: '#F7F7F8',
+  themeColor: '#021118',
   width: 'device-width',
   initialScale: 1,
 }
@@ -34,34 +35,6 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        {/* Google Tag Manager */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','${GTM_ID}');`,
-          }}
-        />
-        {/* End Google Tag Manager */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function () {
-                try {
-                  var savedTheme = localStorage.getItem('portfolio-theme');
-                  var useLight = savedTheme ? savedTheme === 'light' : true;
-                  document.documentElement.classList.toggle('light', useLight);
-                } catch (e) {
-                  document.documentElement.classList.add('light');
-                }
-              })();
-            `,
-          }}
-        />
-      </head>
       <body>
         {/* Google Tag Manager (noscript) */}
         <noscript>
@@ -75,6 +48,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </noscript>
         {/* End Google Tag Manager (noscript) */}
         {children}
+        {/* Google Tag Manager. Loaded with next/script rather than a raw <script> in <head>,
+            so a browser extension injecting its own script there can't cause a hydration mismatch. */}
+        <Script id="gtm" strategy="afterInteractive">
+          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','${GTM_ID}');`}
+        </Script>
       </body>
     </html>
   )
