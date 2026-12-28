@@ -9,7 +9,6 @@ import {
   Layers,
 } from 'lucide-react'
 import portrait from '@/assets/hero-portrait.webp'
-import linkedinLogo from '@/assets/logos/linkedin.svg'
 import { profile } from '@/data/profile'
 import { projects } from '@/data/projects'
 import { experience, languages } from '@/data/resume'
@@ -18,27 +17,17 @@ import { assetUrl } from '@/lib/assetUrl'
 
 // Stats come straight from the portfolio data, so they stay true as it changes.
 const toolCount = skillGroups.reduce((total, group) => total + group.skills.length, 0)
+// Client sites show as separate cards in Projects, so each one counts here too.
+const projectCount = projects.reduce((total, project) => total + (project.sites ? project.sites.length : 1), 0)
 const stats = [
   { icon: BriefcaseBusiness, value: experience.length, label: 'Companies' },
-  { icon: FolderKanban, value: projects.length, label: 'Featured projects' },
+  { icon: FolderKanban, value: projectCount, label: 'Featured projects' },
   { icon: Layers, value: toolCount, label: 'Tools & tech' },
   { icon: Languages, value: languages.length, label: 'Languages spoken' },
 ]
 
-const heroSocials = ['linkedin', 'github', 'twitter', 'whatsapp']
-  .map((id) => profile.socials.find((social) => social.id === id))
-  .filter(Boolean)
-
 // "Full-Stack Developer" → highlighted "Full-Stack", plain "Developer".
 const [roleLead, ...roleRest] = profile.currentRole.split(' ')
-
-function socialIcon(social) {
-  const src =
-    social.id === 'linkedin'
-      ? assetUrl(linkedinLogo)
-      : `https://cdn.simpleicons.org/${social.slug}/D5EEF0`
-  return <img src={src} alt="" aria-hidden="true" data-rain-ignore className="h-3.5 w-3.5 object-contain" />
-}
 
 const rise = (delay) => ({
   initial: { opacity: 0, y: 24 },
@@ -163,39 +152,6 @@ export default function Hero() {
               </span>
             </span>
           </motion.div>
-
-          <motion.ul
-            className="pointer-events-auto absolute right-0 top-[42%] flex flex-col gap-1 border-l border-white/10 py-1 pl-4"
-            {...rise(0.7)}
-          >
-            {heroSocials.map((social) => (
-              <li key={social.id}>
-                <a
-                  href={social.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-2.5 py-1.5 text-xs text-muted transition-colors hover:text-accent-light"
-                >
-                  {socialIcon(social)}
-                  {social.label}
-                </a>
-              </li>
-            ))}
-          </motion.ul>
-
-          <motion.a
-            href="#projects"
-            className="panel pointer-events-auto absolute right-0 top-[66%] flex items-center gap-4 rounded-full py-2.5 pl-5 pr-2.5 transition-colors"
-            {...rise(0.8)}
-          >
-            <span className="leading-tight">
-              <span className="block font-mono text-[9px] uppercase tracking-[.3em] text-muted">Portfolio</span>
-              <span className="text-sm font-medium text-heading">Selected works</span>
-            </span>
-            <span className="grid h-9 w-9 place-items-center rounded-full border border-white/20 text-heading">
-              <ArrowRight size={15} />
-            </span>
-          </motion.a>
         </div>
       </div>
 
