@@ -9,7 +9,7 @@ function splitTitle(title, highlight) {
   return [title.slice(0, at), accent, title.slice(at + accent.length)]
 }
 
-export default function SectionHeading({ number, label, title, highlight, description }) {
+export default function SectionHeading({ number, label, title, highlight, description, aside }) {
   const [lead, accent, tail] = splitTitle(title, highlight)
 
   return (
@@ -34,6 +34,7 @@ export default function SectionHeading({ number, label, title, highlight, descri
         </h2>
       </div>
       {description && <p className="max-w-xl text-[15px] leading-7 text-muted lg:justify-self-end">{description}</p>}
+      {aside && <div className="lg:justify-self-end">{aside}</div>}
     </motion.div>
   )
 }
